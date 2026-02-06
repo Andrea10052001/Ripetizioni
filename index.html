@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripetizioni Private - Imparare con Fiducia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --warm-cream: #FAF7F2;
+            --warm-beige: #E8E1D5;
+            --terracotta: #C96846;
+            --deep-terracotta: #A84D32;
+            --forest: #2C5F4F;
+            --deep-forest: #1A3D31;
+            --charcoal: #2A2A2A;
+            --soft-gray: #5A5A5A;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--warm-cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Fraunces', serif;
+            font-optical-sizing: auto;
+        }
+
+        /* Header animation */
+        header {
+            opacity: 0;
+            animation: fadeInDown 0.8s ease-out 0.2s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero animations */
+        .hero-title {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .hero-subtitle {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .hero-cta {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        .hero-badge {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--terracotta), var(--forest));
+            top: -100px;
+            right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(225deg, var(--forest), var(--terracotta));
+            bottom: -80px;
+            left: -80px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(20px, -20px) scale(1.05);
+            }
+        }
+
+        /* Button hover effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 104, 70, 0.4);
+        }
+
+        /* Card hover effects */
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-card .icon-wrapper {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Subject card effects */
+        .subject-card {
+            position: relative;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--terracotta), var(--forest));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .subject-card:hover::before {
+            opacity: 1;
+        }
+
+        .subject-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Pricing card effects */
+        .pricing-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--terracotta);
+        }
+
+        /* Testimonial cards */
+        .testimonial-card {
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* Form focus effects */
+        .form-input:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(201, 104, 70, 0.1);
+        }
+
+        /* Texture overlay */
+        .texture-overlay {
+            position: relative;
+        }
+
+        .texture-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Badge pulse */
+        .pulse-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md shadow-sm z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-forest rounded-lg flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="text-white w-6 h-6"></i>
+                    </div>
+                    <span class="font-display text-xl font-bold text-charcoal">AndreaBolla</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#chi-sono" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Chi sono</a>
+                    <a href="#materie" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Materie</a>
+                    <a href="#prezzi" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Prezzi</a>
+                    <a href="#contatti" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Contatti</a>
+                    <a href="#contatti" class="btn-primary bg-terracotta text-white px-6 py-2.5 rounded-full font-semibold">
+                        Prenota ora
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-charcoal">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-4 pt-4 pb-2">
+                    <a href="#chi-sono" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Chi sono</a>
+                    <a href="#materie" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Materie</a>
+                    <a href="#prezzi" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Prezzi</a>
+                    <a href="#contatti" class="text-soft-gray hover:text-terracotta transition-colors font-medium">Contatti</a>
+                    <a href="#contatti" class="btn-primary bg-terracotta text-white px-6 py-2.5 rounded-full font-semibold inline-block text-center">
+                        Prenota ora
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 texture-overlay">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                
+
+                <h1 class="hero-title font-display text-5xl md:text-7xl font-bold text-charcoal mb-6 leading-tight">
+                    Imparare con<br/>
+                    <span class="bg-gradient-to-r from-terracotta to-forest bg-clip-text text-transparent">Fiducia e Passione</span>
+                </h1>
+
+                <p class="hero-subtitle text-xl md:text-2xl text-soft-gray mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Lezioni personalizzate che trasformano le difficoltà in successi. Ogni studente merita un percorso su misura.
+                </p>
+
+                <div class="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contatti" class="btn-primary bg-terracotta hover:bg-deep-terracotta text-black px-8 py-4 rounded-full font-semibold text-lg shadow-lg inline-flex items-center space-x-2">
+                        <span>Prenota subito la prima lezione!</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#materie" class="bg-white/70 backdrop-blur-sm hover:bg-white text-charcoal px-8 py-4 rounded-full font-semibold text-lg shadow-md transition-all inline-flex items-center space-x-2">
+                        <span>Scopri le materie</span>
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chi Sono / Vantaggi -->
+    <section id="chi-sono" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+                        Perché Scegliere le Mie Lezioni
+                    </h2>
+                    <p class="text-xl text-soft-gray max-w-2xl mx-auto">
+                        Sono un neolaureato magistrale in Ingegneria Biomedica al Politecnico di Torino con il massimo dei voti. Durante gli anni universitari alternavo lo studio personale con
+                        l'organizzazione di lezioni private per ragazzi delle superiori e dei primi anni dell'Università. Grazie all'esperienza sul campo ho acquisito competenze nel capire a fondo
+                        le necessità dei ragazzi quando si trovano davanti alle difficoltà scolastiche.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="feature-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border border-warm-beige reveal">
+                        <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-terracotta to-deep-terracotta rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="user-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-charcoal mb-4">
+                            Lezioni Personalizzate
+                        </h3>
+                        <p class="text-soft-gray leading-relaxed">
+                            Ogni studente è unico. Creo un percorso didattico su misura basato sulle tue esigenze, il tuo stile di apprendimento e i tuoi obiettivi specifici.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="feature-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border border-warm-beige reveal" style="animation-delay: 0.2s">
+                        <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-forest to-deep-forest rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="clock" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-charcoal mb-4">
+                            Flessibilità Oraria
+                        </h3>
+                        <p class="text-soft-gray leading-relaxed">
+                            Lezioni online o in presenza con orari che si adattano ai tuoi impegni. Mattina, pomeriggio o sera: troveremo sempre il momento giusto.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="feature-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border border-warm-beige reveal" style="animation-delay: 0.4s">
+                        <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-terracotta to-deep-terracotta rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="headphones" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-charcoal mb-4">
+                            Supporto Costante
+                        </h3>
+                        <p class="text-soft-gray leading-relaxed">
+                            Non sei solo durante lo studio. Sono disponibile anche fuori dalle lezioni per rispondere ai tuoi dubbi e seguire i tuoi progressi con dedizione.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materie -->
+    <section id="materie" class="py-20 bg-gradient-to-b from-white to-warm-cream texture-overlay">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+                        Materie di Insegnamento
+                    </h2>
+                    <p class="text-xl text-soft-gray max-w-2xl mx-auto">
+                        Competenza ed esperienza in diverse discipline per supportarti nel tuo percorso di apprendimento
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Matematica -->
+                    <div class="subject-card rounded-xl p-6 border border-warm-beige reveal">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-terracotta to-deep-terracotta rounded-lg flex items-center justify-center">
+                                <i data-lucide="calculator" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-charcoal">Matematica</h3>
+                        </div>
+                        <p class="text-soft-gray">
+                            Analizziamo insieme nel dettaglio aritmetica, algebra, geometria, analisi per risolvere ogni tipologia di esercizio.
+                        </p>
+                    </div>
+
+                    <!-- Fisica -->
+                    <div class="subject-card rounded-xl p-6 border border-warm-beige reveal" style="animation-delay: 0.1s">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-forest to-deep-forest rounded-lg flex items-center justify-center">
+                                <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-charcoal">Fisica</h3>
+                        </div>
+                        <p class="text-soft-gray">
+                            Impariamo insieme come approcciare un problema di fisica di cinematica, meccanica, termodinamica ed elettromagnetismo!
+                        </p>
+                    </div>
+
+                    <!-- Chimica -->
+                    <div class="subject-card rounded-xl p-6 border border-warm-beige reveal" style="animation-delay: 0.3s">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-forest to-deep-forest rounded-lg flex items-center justify-center">
+                                <i data-lucide="flask-conical" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-charcoal">Chimica</h3>
+                        </div>
+                        <p class="text-soft-gray">
+                            I problemi di chimica organica e inorganica non ci faranno più così paura, anzi, sono sicuro che inizieremo ad apprezzarli!
+                        </p>
+                    </div>
+                    
+                    <!-- Test Ingresso -->
+                    <div class="subject-card rounded-xl p-6 border border-warm-beige reveal" style="animation-delay: 0.3s">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-forest to-deep-forest rounded-lg flex items-center justify-center">
+                                <i data-lucide="flask-conical" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-charcoal">Test Ingresso Universitari</h3>
+                        </div>
+                        <p class="text-soft-gray">
+                            Prepariamo insieme i terribili quiz dei test universitari! Potenziamento della parte teorica e tanto esercizio
+                            per abituarsi ai quiz più difficili!
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prezzi -->
+    <section id="prezzi" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+                        Piani e Prezzi
+                    </h2>
+                    <p class="text-xl text-soft-gray max-w-2xl mx-auto">
+                        Scegli il pacchetto più adatto alle tue esigenze. Qualità e professionalità a prezzi trasparenti
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Lezione Singola -->
+                    <div class="pricing-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border-2 border-warm-beige reveal">
+                        <div class="mb-6">
+                            <h3 class="font-display text-2xl font-bold text-charcoal mb-2">Lezione Singola Superiori</h3>
+                            <p class="text-soft-gray">Ideale per provare o per un supporto occasionale per chiarire gli ultimi dubbi</p>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-baseline">
+                                <span class="font-display text-5xl font-bold text-charcoal">€20</span>
+                                <span class="text-soft-gray ml-2">/ora</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">1 ora di lezione personalizzata</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Materiale didattico incluso</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Online o in presenza</span>
+                            </li>
+                        </ul>
+                        <a href="#contatti" class="block w-full text-center bg-charcoal hover:bg-soft-gray text-white py-3 rounded-full font-semibold transition-all">
+                            Prenota ora
+                        </a>
+                    </div>
+
+                    <!-- Lezione Singola Università -->
+                    <div class="pricing-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border-2 border-warm-beige reveal">
+                        <div class="mb-6">
+                            <h3 class="font-display text-2xl font-bold text-charcoal mb-2">Lezione Singola Università</h3>
+                            <p class="text-soft-gray">Ideale per provare o per un supporto occasionale per chiarire gli ultimi dubbi</p>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-baseline">
+                                <span class="font-display text-5xl font-bold text-charcoal">€25</span>
+                                <span class="text-soft-gray ml-2">/ora - Presenza</span>
+                            </div>
+                            <div class="flex items-baseline">
+                                <span class="font-display text-5xl font-bold text-charcoal">€22</span>
+                                <span class="text-soft-gray ml-2">/ora - Online</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">1 ora di lezione personalizzata</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Materiale didattico incluso</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Online o in presenza</span>
+                            </li>
+                        </ul>
+                        <a href="#contatti" class="block w-full text-center bg-charcoal hover:bg-soft-gray text-white py-3 rounded-full font-semibold transition-all">
+                            Prenota ora
+                        </a>
+                    </div>
+
+                    
+
+                    <!-- Lezioni di Gruppo -->
+                    <div class="pricing-card bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 border-2 border-warm-beige reveal" style="animation-delay: 0.4s">
+                        <div class="mb-6">
+                            <h3 class="font-display text-2xl font-bold text-charcoal mb-2">Lezioni di Gruppo</h3>
+                            <p class="text-soft-gray">Per piccoli gruppi di 2-4 studenti</p>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex items-baseline">
+                                <span class="font-display text-5xl font-bold text-charcoal">€15</span>
+                                <span class="text-soft-gray ml-2">/ora</span>
+                            </div>
+                            <p class="text-sm text-soft-gray mt-2">per studente</p>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Gruppi di max 4 studenti</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Materiale didattico condiviso</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-forest mt-0.5 flex-shrink-0"></i>
+                                <span class="text-soft-gray">Apprendimento collaborativo</span>
+                            </li>
+                        </ul>
+                        <a href="#contatti" class="block w-full text-center bg-charcoal hover:bg-soft-gray text-white py-3 rounded-full font-semibold transition-all">
+                            Scopri di più
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonianze -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+                        Cosa Dicono i Miei Studenti
+                    </h2>
+                    <p class="text-xl text-soft-gray max-w-2xl mx-auto">
+                        La soddisfazione degli studenti è al primo posto!
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card bg-white/90 backdrop-blur-sm rounded-xl p-6 border border-warm-beige reveal">
+                        <div class="flex items-center space-x-1 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-black"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-black"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-black"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                        </div>
+                        <p class="text-soft-gray mb-6 leading-relaxed">
+                            "Grazie alle lezioni di matematica sono riuscita a superare l'esame universitario che temevo da mesi. La pazienza e la chiarezza nell'spiegazione hanno fatto la differenza!"
+                        </p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-forest rounded-full flex items-center justify-center">
+                                <span class="text-white font-semibold">MC</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-charcoal">Maria C.</p>
+                                <p class="text-sm text-soft-gray">Studente Universitaria</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card bg-white/90 backdrop-blur-sm rounded-xl p-6 border border-warm-beige reveal" style="animation-delay: 0.2s">
+                        <div class="flex items-center space-x-1 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                        </div>
+                        <p class="text-soft-gray mb-6 leading-relaxed">
+                            "Ho finalmente preso 8 in fisica! Il metodo di insegnamento è coinvolgente e mi ha fatto capire concetti che mi sembravano impossibili. Consigliatissimo!"
+                        </p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-forest to-terracotta rounded-full flex items-center justify-center">
+                                <span class="text-white font-semibold">LR</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-charcoal">Luca R.</p>
+                                <p class="text-sm text-soft-gray">Studente Liceo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card bg-white/90 backdrop-blur-sm rounded-xl p-6 border border-warm-beige reveal" style="animation-delay: 0.4s">
+                        <div class="flex items-center space-x-1 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                            <i data-lucide="star" class="w-5 h-5 text-terracotta fill-terracotta"></i>
+                        </div>
+                        <p class="text-soft-gray mb-6 leading-relaxed">
+                            "Ho ottenuto la certificazione IELTS con il punteggio che speravo! Le conversazioni in inglese e gli esercizi mirati mi hanno preparato perfettamente."
+                        </p>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-forest rounded-full flex items-center justify-center">
+                                <span class="text-white font-semibold">SF</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-charcoal">Sofia F.</p>
+                                <p class="text-sm text-soft-gray">Professionista</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatti -->
+    <section id="contatti" class="py-20 bg-white texture-overlay">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-charcoal mb-4">
+                        Prenota la Tua Prima Lezione
+                    </h2>
+                    <p class="text-xl text-soft-gray max-w-2xl mx-auto">
+                        Compila il form oppure contattami direttamente. Rispondo entro 24 ore!
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="reveal">
+                        <form class="space-y-6" action="https://formspree.io/f/mvzbpjow" method="POST">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-charcoal mb-2">Nome e Cognome</label>
+                                <input type="text" id="name" name="name" required
+                                    class="form-input w-full px-4 py-3 rounded-lg border-2 border-warm-beige bg-warm-cream focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-charcoal mb-2">Email</label>
+                                <input type="email" id="email" name="email" required
+                                    class="form-input w-full px-4 py-3 rounded-lg border-2 border-warm-beige bg-warm-cream focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-semibold text-charcoal mb-2">Materia di Interesse</label>
+                                <select id="subject" name="subject" required
+                                    class="form-input w-full px-4 py-3 rounded-lg border-2 border-warm-beige bg-warm-cream focus:bg-white transition-all">
+                                    <option value="">Seleziona una materia</option>
+                                    <option value="matematica">Matematica</option>
+                                    <option value="fisica">Fisica</option>
+                                    <option value="chimica">Chimica</option>
+                                    <option value="test">Test d'Ingresso</option>
+                                    
+                                    
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-charcoal mb-2">Messaggio</label>
+                                <textarea id="message" name="message" rows="4" required
+                                    class="form-input w-full px-4 py-3 rounded-lg border-2 border-warm-beige bg-warm-cream focus:bg-white transition-all resize-none"
+                                    placeholder="Parlami delle tue esigenze e degli obiettivi che vuoi raggiungere..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full bg-terracotta hover:bg-deep-terracotta text-gray py-4 rounded-full font-semibold text-lg shadow-lg flex items-center justify-center space-x-2">
+                                <span>Invia Richiesta</span>
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="reveal" style="animation-delay: 0.2s">
+                        <div class="bg-gradient-to-br from-warm-cream to-warm-beige rounded-2xl p-8 h-full">
+                            <h3 class="font-display text-2xl font-bold text-charcoal mb-6">Contattami Direttamente</h3>
+                            
+                            <div class="space-y-6 mb-8">
+                                <a href="mailto:andreabolla01@gmail.com" class="flex items-center space-x-4 group">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i data-lucide="mail" class="w-6 h-6 text-terracotta"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-soft-gray">Email</p>
+                                        <p class="font-semibold text-charcoal">andreabolla01@gmail.com</p>
+                                    </div>
+                                </a>
+
+                                <a href="tel:+393349749067" class="flex items-center space-x-4 group">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i data-lucide="phone" class="w-6 h-6 text-forest"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-soft-gray">Telefono</p>
+                                        <p class="font-semibold text-charcoal">+39 334 974 9067</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://wa.me/393349749067" target="_blank" class="flex items-center space-x-4 group">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <i data-lucide="message-circle" class="w-6 h-6 text-terracotta"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-soft-gray">WhatsApp</p>
+                                        <p class="font-semibold text-charcoal">Chatta con me</p>
+                                    </div>
+                                </a>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-8 mb-8">
+                    <!-- Brand -->
+                    <div class="md:col-span-2">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-10 h-10 bg-gradient-to-br from-terracotta to-forest rounded-lg flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="text-black w-6 h-6"></i>
+                            </div>
+                            <span class="font-display text-xl text-black font-bold">AndreaBolla</span>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            Trasformo le difficoltà in successi attraverso lezioni personalizzate e un metodo di insegnamento empatico ed efficace.
+                        </p>
+                    </div>
+
+                    <!-- Links -->
+                    <div>
+                        <h4 class="font-semibold text-black mb-4">Link Rapidi</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#chi-sono" class="text-gray-400 hover:text-terracotta transition-colors">Chi sono</a></li>
+                            <li><a href="#materie" class="text-gray-400 hover:text-terracotta transition-colors">Materie</a></li>
+                            <li><a href="#prezzi" class="text-gray-400 hover:text-terracotta transition-colors">Prezzi</a></li>
+                            <li><a href="#contatti" class="text-gray-400 hover:text-terracotta transition-colors">Contatti</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert('Grazie per avermi contattato! Riceverai una risposta entro 24 ore.\n\nDati inviati:\n' + 
+                  'Nome: ' + data.name + '\n' +
+                  'Email: ' + data.email + '\n' +
+                  'Materia: ' + data.subject);
+            
+            event.target.reset();
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
